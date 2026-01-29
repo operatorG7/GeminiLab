@@ -1,0 +1,117 @@
+/* Reset i Baza */
+body {
+    background-color: #000;
+    color: #0088ff;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Terminal */
+.terminal {
+    width: 90%;
+    max-width: 600px;
+    border: 1px solid #004488;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 136, 255, 0.15);
+    background: rgba(0, 20, 40, 0.9);
+}
+
+.status-bar {
+    font-size: 0.7rem;
+    border-bottom: 1px solid #004488;
+    padding-bottom: 10px;
+    opacity: 0.8;
+}
+
+.glitch {
+    font-size: 2.5rem;
+    position: relative;
+    text-shadow: 2px 2px #ff00de, -2px -2px #00ff00;
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+/* Pisanie (Typing) */
+.console-log p {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid transparent;
+    width: 0;
+    margin: 5px 0;
+}
+
+.line-1 { animation: typing 2s steps(30, end) forwards, blink .75s step-end infinite; }
+.line-2 { animation: typing 2s steps(30, end) forwards 2s, blink .75s step-end infinite 2s; }
+.line-3 { animation: typing 2s steps(30, end) forwards 4s, blink .75s step-end infinite 4s; }
+
+/* Przycisk (Trigger) */
+.access-box {
+    margin-top: 40px;
+    border: 1px dashed #00ff00;
+    color: #00ff00;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.access-box:active {
+    background: #00ff00;
+    color: #000;
+}
+
+footer {
+    margin-top: 50px;
+    font-size: 0.6rem;
+    text-align: center;
+    opacity: 0.4;
+}
+
+/* --- SEKRETNY PANEL (POPRAWIONE) --- */
+#secret-panel {
+    display: none; /* TERAZ JEST DOMYŚLNIE UKRYTY */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Dopiero ta klasa go włącza */
+#secret-panel.active {
+    display: flex;
+}
+
+.secret-content {
+    border: 2px solid #ff0000;
+    padding: 30px;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.4);
+    text-align: center;
+    color: #ff0000;
+    animation: pulse 1.5s infinite;
+}
+
+.warning { font-size: 1.5rem; margin-bottom: 20px; }
+
+.close-btn {
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    padding: 10px 20px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { 50% { border-color: #0088ff; } }
+@keyframes pulse { 0% { box-shadow: 0 0 20px #ff0000; } 50% { box-shadow: 0 0 50px #ff0000; } 100% { box-shadow: 0 0 20px #ff0000; } }

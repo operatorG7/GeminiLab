@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Lab | Protokół Cienia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="terminal">
+        <header>
+            <p class="status-bar">SYSTEM: ACTIVE | OPERATOR: 100% STEALTH</p>
+        </header>
+        
+        <main>
+            <h1 class="glitch" data-text="GEMINI LAB">GEMINI LAB</h1>
+            
+            <div class="console-log">
+                <p class="typing line-1">> Initializing Log ...</p>
+                <p class="typing line-2">> Analyzing data: Project Blackout...</p>
+                <p class="typing line-3">> Connection: ENCRYPTED</p>
+            </div>
+
+            <div class="access-box" onclick="toggleSecret()">
+                <p>STATUS: [ ACCESS GRANTED ]</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 GEMINI LAB PROTOCOL</p>
+        </footer>
+    </div>
+
+    <div id="secret-panel" class="hidden">
+        <div class="secret-content">
+            <h2 class="warning">⚠️ ALERT SYSTEMOWY ⚠️</h2>
+            <p>> Wykryto próbę głębokiego dostępu.</p>
+            <p>> Lokalizacja Operatora: UKRYTA</p>
+            <p>> Cel misji: UTAJANIONY</p>
+            <hr>
+            <p class="secret-msg">"Prawda jest w kodzie. Szukaj błękitu."</p>
+            
+            <button class="close-btn" onclick="toggleSecret()">ZAMKNIJ POŁĄCZENIE</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
